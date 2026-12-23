@@ -4,13 +4,10 @@
 
 ## Criterios de aceptación
 
-- **CA-06 · Cancelación a tiempo.** Dado que un estudiante tiene una reserva activa, cuando solicita cancelarla cumpliendo con la anticipación mínima permitida, entonces el sistema cancela la reserva.
-  [NECESITA ACLARACIÓN: ¿con cuánta anticipación mínima se puede cancelar una reserva?]
-  [NECESITA ACLARACIÓN: después de cancelar, ¿qué pasa con el laboratorio y con el límite de reservas del estudiante?]
-- **CA-07 · Cancelación tardía.** Dado que un estudiante tiene una reserva activa, cuando solicita cancelarla sin cumplir con la anticipación mínima permitida, entonces el sistema rechaza la cancelación con el mensaje «No se puede cancelar la reserva con menos anticipación de la permitida».
-- **CA-08 · Reserva de otra persona.** Dado que existe una reserva activa a nombre de otro estudiante, cuando un estudiante intenta cancelarla, entonces el sistema debe validar si el usuario es el dueño de la reserva.
-  [NECESITA ACLARACIÓN: ¿puede un estudiante cancelar la reserva de otro? ¿Qué mensaje se muestra?]
-- **CA-09 · Reserva inexistente.** Dado que no existe una reserva con el identificador indicado, cuando un estudiante solicita cancelarla, entonces el sistema rechaza la cancelación con el mensaje «La reserva no existe».
+- **CA-06 · Cancelación a tiempo.** Dado que un estudiante tiene una reserva activa, cuando solicita cancelarla con al menos 1 hora antes del inicio (incluyendo exactamente 1 hora antes), entonces el sistema cancela la reserva, el laboratorio queda libre en ese horario y la reserva deja de contar para el límite del estudiante.
+- **CA-07 · Cancelación tardía.** Dado que un estudiante tiene una reserva activa, cuando solicita cancelarla con menos de 1 hora antes del inicio, entonces el sistema rechaza la cancelación con el mensaje «Solo se puede cancelar con al menos 1 hora de anticipación.».
+- **CA-08 · Reserva de otra persona.** Dado que existe una reserva activa a nombre de otro estudiante, cuando un estudiante intenta cancelarla, entonces el sistema rechaza la cancelación con el mensaje «Solo quien hizo la reserva puede cancelarla».
+- **CA-09 · Reserva inexistente.** Dado que no existe una reserva con el identificador indicado, cuando un estudiante solicita cancelarla, entonces el sistema rechaza la cancelación con el mensaje «La reserva no existe.».
 
 ## Fuera de alcance
 
